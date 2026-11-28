@@ -221,7 +221,7 @@ async function loadPlans(containerId, isPublic = false) {
         box.innerHTML = plans.map((p, idx) => {
             const badge = planBadges[idx % planBadges.length];
             // Admin-uploaded picture wins; otherwise fall back to a stock image.
-            const img = p.image ? esc(p.image) : planImages[idx % planImages.length];
+            const img = p.image ? p.image : planImages[idx % planImages.length];
             return `
             <div class="plan-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:0;overflow:hidden">
                 <div style="height:140px;background:linear-gradient(180deg,rgba(10,22,40,0.15) 0%,rgba(10,22,40,0.7) 100%),url('${img}') center/cover no-repeat;padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start">
