@@ -29,6 +29,108 @@ function notify(msg, ok = true) {
     }
 }
 
+/* Glassmorphism modal for errors & confirmations */
+(function () {
+    let modal = null;
+
+    function buildModal() {
+        modal = document.createElement('div');
+        modal.className = 'logout-modal'; // reuse the same frosted backdrop styles
+        modal.id = 'app-modal';
+        modal.hidden = true;
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'app-modal-title');
+        document.body.appendChild(modal);
+    }
+
+    function showModal({ title, message, icon, type = 'error', confirmText = 'OK', onConfirm, showCancel = false, cancelText = 'Cancel', onCancel }) {
+        if (!modal) buildModal();
+
+        const iconSvg = icon || (type === 'error'
+            ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+            : type === 'success'
+                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
+                : type === 'warning'
+                    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+                    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`);
+
+        const iconColor = type === 'error' ? 'var(--load-critical)' : type === 'success' ? 'var(--load-normal)' : type === 'warning' ? 'var(--load-elevated)' : 'var(--accent-2)';
+        const iconBg = type === 'error' ? 'var(--load-critical-tint)' : type === 'success' ? 'var(--load-normal-tint)' : type === 'warning' ? 'var(--load-elevated-tint)' : 'var(--accent-2-tint)';
+
+        modal.innerHTML = `
+            <div class="logout-modal-card" style="max-width: 420px;">
+                <div class="logout-modal-icon" aria-hidden="true" style="color: ${iconColor}; background: ${iconBg}; border-color: var(--glass-border);">
+                    ${iconSvg}
+                </div>
+                <h2 id="app-modal-title" style="font-family: var(--font-serif, 'Playfair Display', Georgia, serif); font-size: 1.5rem; font-weight: 600; color: var(--text); margin-bottom: 8px;">${esc(title)}</h2>
+                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 26px;">${esc(message)}</p>
+                <div class="logout-modal-actions" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    ${showCancel ? `<button type="button" class="btn-outline" data-app-cancel style="flex: 1 1 140px;">${esc(cancelText)}</button>` : ''}
+                    <button type="button" class="btn-primary" data-app-confirm style="flex: 1 1 140px;">${esc(confirmText)}</button>
+                </div>
+            </div>
+        `;
+
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        const confirmBtn = modal.querySelector('[data-app-confirm]');
+        const cancelBtn = modal.querySelector('[data-app-cancel]');
+
+        confirmBtn.addEventListener('click', () => {
+            hideModal();
+            if (onConfirm) onConfirm();
+        });
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                hideModal();
+                if (onCancel) onCancel();
+            });
+        }
+
+        // Click backdrop to close (for non-error modals, or if showCancel)
+        if (showCancel || type !== 'error') {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal();
+                    if (onCancel) onCancel();
+                }
+            });
+        }
+
+        // Escape key
+        const handleEsc = (e) => {
+            if (e.key === 'Escape' && !modal.hidden) {
+                hideModal();
+                if (onCancel) onCancel();
+            }
+        };
+        document.addEventListener('keydown', handleEsc);
+        modal._handleEsc = handleEsc;
+
+        confirmBtn.focus();
+    }
+
+    function hideModal() {
+        if (!modal) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (modal._handleEsc) {
+            document.removeEventListener('keydown', modal._handleEsc);
+            modal._handleEsc = null;
+        }
+    }
+
+    // Expose globally
+    window.showErrorModal = (opts) => showModal({ ...opts, type: 'error' });
+    window.showSuccessModal = (opts) => showModal({ ...opts, type: 'success' });
+    window.showWarningModal = (opts) => showModal({ ...opts, type: 'warning' });
+    window.showInfoModal = (opts) => showModal({ ...opts, type: 'info' });
+    window.hideAppModal = hideModal;
+})();
+
 /* Register */
 async function registerUser() {
     const fullname = document.getElementById("fullname").value.trim();
@@ -267,21 +369,49 @@ async function buyPlan(planId) {
             body: JSON.stringify({ plan_id: planId })
         });
         const data = await res.json();
-        alert(data.message);
+        
         if (data.success) {
-            const balEl = document.getElementById("balance");
-            if (balEl) balEl.textContent = parseFloat(data.new_balance).toFixed(2);
+            showSuccessModal({
+                title: 'Purchase Successful!',
+                message: data.message || 'Enjoy your Surf to Sawa.',
+                confirmText: 'Great!',
+                onConfirm: () => {
+                    const balEl = document.getElementById("balance");
+                    if (balEl) balEl.textContent = parseFloat(data.new_balance).toFixed(2);
 
-            // Update localStorage snapshot
-            const user = JSON.parse(localStorage.getItem("user") || "{}");
-            user.balance = data.new_balance;
-            localStorage.setItem("user", JSON.stringify(user));
+                    // Update localStorage snapshot
+                    const user = JSON.parse(localStorage.getItem("user") || "{}");
+                    user.balance = data.new_balance;
+                    localStorage.setItem("user", JSON.stringify(user));
 
-            // Refresh full session info
-            checkSession();
+                    // Refresh full session info
+                    checkSession();
+                }
+            });
+        } else {
+            // Check if it's an insufficient balance error
+            const isInsufficientBalance = data.message && data.message.includes('Insufficient balance');
+            
+            showErrorModal({
+                title: isInsufficientBalance ? 'Insufficient Balance' : 'Purchase Failed',
+                message: data.message || 'Unable to complete the purchase.',
+                confirmText: isInsufficientBalance ? 'Top Up Now' : 'OK',
+                showCancel: !isInsufficientBalance,
+                cancelText: 'Cancel',
+                onConfirm: () => {
+                    if (isInsufficientBalance) {
+                        window.location.href = 'topup.html';
+                    }
+                }
+            });
         }
     } catch (err) {
-        alert("Failed to process purchase. Please try again.");
+        showErrorModal({
+            title: 'Connection Error',
+            message: 'Failed to process purchase. Please check your connection and try again.',
+            confirmText: 'Retry',
+            onConfirm: () => buyPlan(planId)
+        });
     }
 }
 
