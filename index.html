@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surf to Sawa | Powered by Converge</title>
+<link rel="stylesheet" href="css/style.css?v=20261127b">
+<link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+<script src="js/theme.js"></script>
+</head>
+<body>
+
+<header class="navbar navbar-editorial">
+    <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span> Surf <span>to Sawa</span></a>
+    <div class="nav-links-center">
+        <a href="#plans">Plans</a>
+        <a href="#about">About</a>
+        <a href="#coverage">Coverage</a>
+        <button type="button" class="nav-contact-link" onclick="openContact()" aria-haspopup="dialog">Contact Us</button>
+    </div>
+    <nav id="top-nav">
+        <a href="login.html" id="nav-login" class="btn-primary">Log in</a>
+        <a href="register.html" id="nav-register" class="btn-outline">Sign up</a>
+        <a href="dashboard.html" id="nav-dashboard" class="btn-primary" style="display:none">My Dashboard</a>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()"></button>
+    </nav>
+</header>
+
+<section class="hero-editorial">
+    <div class="hero-editorial-inner">
+        <a href="#plans" class="hero-announce-pill">
+            <span>New: Nationwide PH Coverage</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+
+        <h1>Stream, work, &amp; surf with<br>one reliable fiber</h1>
+
+        <p class="hero-subtitle">Join subscribers across the Philippines managing their connection with instant prepaid fiber, smart plan tiers, and zero lock-in fees.</p>
+
+        <form class="hero-email-form" onsubmit="event.preventDefault(); goGetStarted();">
+            <input type="email" id="hero-email" class="hero-email-input" placeholder="Enter your email" autocomplete="email" aria-label="Email address">
+            <button type="submit" class="btn-primary hero-start-btn">Get Started</button>
+        </form>
+
+        <div class="hero-trust-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Converge carrier-grade fiber. No hidden fees.</span>
+        </div>
+    </div>
+</section>
+
+<section id="plans" class="plans">
+    <span class="section-label">YOUR PLANS</span>
+    <h2>Discover Our Most <em>Popular</em> Plans</h2>
+    <div id="plan-list" class="plan-grid"></div>
+    <a href="register.html" class="view-more">
+        View More Plans <span class="arrow">&rarr;</span>
+    </a>
+</section>
+
+<section id="about" class="about-section">
+    <div class="about-inner">
+        <div class="about-text">
+            <span class="section-label">ABOUT US</span>
+            <h2>Surf to Sawa is more than a service — it's your connection to what matters.</h2>
+            <p>Powered by Converge ICT, we bring high-speed fiber internet to communities across the Philippines. From urban centers to growing towns, every connection brings you closer to the world.</p>
+        </div>
+        <div class="feature-cards">
+            <div class="feature-card">
+                <h4>Fiber Speed</h4>
+                <p>Experience reliable fiber-optic performance engineered for streaming, gaming, business, and remote work.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Nationwide Coverage</h4>
+                <p>Available across barangays nationwide. We expand where communities need high-capacity connectivity most.</p>
+            </div>
+            <div class="feature-card">
+                <h4>Enterprise Reliability</h4>
+                <p>Consistent uptime with carrier-grade infrastructure. Your connection stays steady 24/7.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="coverage" class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-number" id="stat-users">—</span>
+        <span class="stat-label">Active Users</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number" id="stat-regions">—</span>
+        <span class="stat-label">Regions Covered</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number" id="stat-plans">—</span>
+        <span class="stat-label">Plans Available</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-number">99.9%</span>
+        <span class="stat-label">Uptime Guaranteed</span>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025–2026 Surf to Sawa | Powered by Converge ICT Solutions Inc.</p>
+</footer>
+
+<div class="contact-modal" id="contact-modal" hidden>
+    <div class="contact-card" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <button type="button" class="contact-close" id="contact-close" onclick="closeContact()" aria-label="Close contact dialog">&times;</button>
+        <span class="section-label">GET IN TOUCH</span>
+        <h2 id="contact-title">Contact Us</h2>
+        <p>Reach out to the Surf to Sawa team through any of these channels.</p>
+
+        <div class="contact-list">
+            <a class="contact-item" href="https://www.facebook.com/patrick.panillos/directory_links" target="_blank" rel="noopener noreferrer" title="Messenger — John Patrick P. Panillos">
+                <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="ct-msgr-gradient" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#00B2FF"></stop>
+                                <stop offset=".55" stop-color="#006AFF"></stop>
+                                <stop offset="1" stop-color="#FF3B6B"></stop>
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#ct-msgr-gradient)" d="M12 2C6.48 2 2 6.13 2 11.7c0 2.9 1.19 5.43 3.14 7.17.16.14.26.34.27.56l.05 1.8c.02.57.6.94 1.12.72l2-.88c.17-.08.36-.1.54-.06 1.42.39 2.93.59 4.53.59 5.52 0 10-4.13 10-9.7S17.52 2 12 2Z"></path>
+                        <path fill="#fff" d="m5.9 14.43 2.93-4.65c.37-.58 1.15-.72 1.69-.31l2.33 1.75 3.37-1.75c.56-.29 1.22.2.97.79l-2.93 4.65c-.37.58-1.15.72-1.69.31l-2.33-1.75-3.37 1.75c-.56.29-1.22-.2-.97-.79Z"></path>
+                    </svg>
+                </span>
+                <span class="contact-meta"><strong>Messenger</strong><small>John Patrick P. Panillos</small></span>
+            </a>
+
+            <a class="contact-item" href="https://www.facebook.com/kode.aclan.1" target="_blank" rel="noopener noreferrer" title="Facebook — Andrei Aclan">
+                <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="11" fill="#1877F2"></circle>
+                        <path fill="#fff" d="M15.6 12.5h-2.4V21h-3.2v-8.5H8.2V9.8h1.8V8.1c0-2 1.2-3.6 3.5-3.6h2.3v2.7h-1.6c-.6 0-.9.3-.9.9v1.7h2.7l-.4 2.7Z"></path>
+                    </svg>
+                </span>
+                <span class="contact-meta"><strong>Facebook</strong><small>Andrei Aclan</small></span>
+            </a>
+
+            <a class="contact-item" href="https://www.instagram.com/eckachuu_?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" title="Instagram — Jessica Julongbayan">
+                <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="ct-ig-gradient" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0" stop-color="#FEDA75"></stop>
+                                <stop offset=".28" stop-color="#FA7E1E"></stop>
+                                <stop offset=".58" stop-color="#D62976"></stop>
+                                <stop offset=".82" stop-color="#962FBF"></stop>
+                                <stop offset="1" stop-color="#4F5BD5"></stop>
+                            </linearGradient>
+                        </defs>
+                        <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#ct-ig-gradient)"></rect>
+                        <rect x="5.6" y="5.6" width="12.8" height="12.8" rx="4" fill="none" stroke="#fff" stroke-width="1.7"></rect>
+                        <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"></circle>
+                        <circle cx="16.5" cy="7.5" r="1.05" fill="#fff"></circle>
+                    </svg>
+                </span>
+                <span class="contact-meta"><strong>Instagram</strong><small>Jessica Julongbayan</small></span>
+            </a>
+
+            <a class="contact-item" href="mailto:24-77466@g.batstate-u.edu.ph" title="Email — Ethan Cubillas">
+                <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="1.5" y="4" width="21" height="16" rx="3.5" fill="#EA4335"></rect>
+                        <path d="m3.5 6.2 8.5 6.1 8.5-6.1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="m3.8 18 5.2-5.1m11.2 5.1-5.2-5.1" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".7"></path>
+                    </svg>
+                </span>
+                <span class="contact-meta"><strong>Email</strong><small>Ethan Cubillas</small></span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="js/script.js?v=20261127a"></script>
+<script>
+    try {
+        const u = JSON.parse(localStorage.getItem('user') || 'null');
+        if (u && u.id) {
+            document.getElementById('nav-login').style.display = 'none';
+            document.getElementById('nav-register').style.display = 'none';
+            document.getElementById('nav-dashboard').style.display = 'inline-block';
+        }
+    } catch(e){}
+    loadPlans("plan-list", true);
+    loadPublicStats();
+
+    function goGetStarted() {
+        const email = (document.getElementById('hero-email')?.value || '').trim();
+        window.location.href = email
+            ? 'register.html?email=' + encodeURIComponent(email)
+            : 'register.html';
+    }
+
+    let contactReturnFocus = null;
+    function openContact() {
+        const modal = document.getElementById('contact-modal');
+        if (!modal) return;
+        contactReturnFocus = document.activeElement;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        document.getElementById('contact-close').focus();
+    }
+    function closeContact() {
+        const modal = document.getElementById('contact-modal');
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (contactReturnFocus && typeof contactReturnFocus.focus === 'function') {
+            contactReturnFocus.focus();
+        }
+        contactReturnFocus = null;
+    }
+    (function initContact() {
+        const modal = document.getElementById('contact-modal');
+        if (!modal) return;
+        modal.addEventListener('click', e => {
+            if (e.target === modal) closeContact();
+        });
+        modal.addEventListener('keydown', e => {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                document.getElementById('contact-close').focus();
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeContact();
+        });
+    })();
+</script>
+</body>
+</html>
