@@ -52,6 +52,13 @@ if (!empty($out['db']['table_exists'])) {
             $out['db']['my_reports'] = (int) $res->fetch_assoc()['total'];
         }
 
+        try {
+            $res = $conn->query('SELECT COUNT(*) AS total FROM issue_reports r JOIN users u ON u.id = r.user_id');
+            $out['db']['admin_join_count'] = (int) $res->fetch_assoc()['total'];
+        } catch (Throwable $e) {
+            $out['db']['admin_join_error'] = $e->getMessage();
+        }
+
         if (($_SESSION['role'] ?? '') === 'admin') {
             $latest = [];
             $res = $conn->query('SELECT id, reference, user_id, issue_type, status, created_at FROM issue_reports ORDER BY id DESC LIMIT 5');
