@@ -17,12 +17,19 @@ $sql = "SELECT r.id, r.reference, r.user_id, u.fullname, u.email, u.phone_e164,
         LEFT JOIN users reviewer ON reviewer.id = r.reviewed_by
         ORDER BY (r.status = 'pending') DESC, (r.status = 'in_progress') DESC, r.id DESC
         LIMIT 200";
-$result = $conn->query($sql);
-$reports = [];
-while ($row = $result->fetch_assoc()) {
-    $row['id'] = (int) $row['id'];
-    $row['user_id'] = (int) $row['user_id'];
-    $reports[] = $row;
+try {
+    $result = $conn->query($sql);
+    $reports = [];
+    while ($row = $result->fetch_assoc()) {
+        $row['id'] = (int) $row['id'];
+        $row['user_id'] = (int) $row['user_id'];
+        $reports[] = $row;
+    }
+} catch (Throwable $e) {
+    error_log('Admin issue reports failed: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Could not load issue reports.']);
+    exit;
 }
 
 echo json_encode(['success' => true, 'reports' => $reports]);

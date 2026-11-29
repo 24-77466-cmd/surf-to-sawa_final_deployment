@@ -29,10 +29,16 @@ if (strlen($description) < 5) {
 }
 
 $userId = (int) $_SESSION['user_id'];
-$pendingCheck = $conn->prepare("SELECT COUNT(*) AS total FROM issue_reports WHERE user_id = ? AND status IN ('pending', 'in_progress')");
-$pendingCheck->bind_param('i', $userId);
-$pendingCheck->execute();
-$pendingCount = (int) ($pendingCheck->get_result()->fetch_assoc()['total'] ?? 0);
+try {
+    $pendingCheck = $conn->prepare("SELECT COUNT(*) AS total FROM issue_reports WHERE user_id = ? AND status IN ('pending', 'in_progress')");
+    $pendingCheck->bind_param('i', $userId);
+    $pendingCheck->execute();
+    $pendingCount = (int) ($pendingCheck->get_result()->fetch_assoc()['total'] ?? 0);
+} catch (Throwable $e) {
+    error_log('Issue report pre-check failed: ' . $e->getMessage());
+    issue_json_response(['success' => false, 'message' => 'Issue reporting is not available right now. Please contact support.'], 500);
+}
+
 if ($pendingCount >= 5) {
     issue_json_response(['success' => false, 'message' => 'You already have 5 active reported issues. Please wait for them to be addressed before opening a new one.'], 429);
 }

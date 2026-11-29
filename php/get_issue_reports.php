@@ -10,14 +10,21 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'user') {
 }
 
 $userId = (int) $_SESSION['user_id'];
-$stmt = $conn->prepare('SELECT id, reference, issue_type, description, status, created_at, reviewed_at FROM issue_reports WHERE user_id = ? ORDER BY id DESC LIMIT 25');
-$stmt->bind_param('i', $userId);
-$stmt->execute();
-$result = $stmt->get_result();
-$reports = [];
-while ($row = $result->fetch_assoc()) {
-    $row['id'] = (int) $row['id'];
-    $reports[] = $row;
+try {
+    $stmt = $conn->prepare('SELECT id, reference, issue_type, description, status, created_at, reviewed_at FROM issue_reports WHERE user_id = ? ORDER BY id DESC LIMIT 25');
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $reports = [];
+    while ($row = $result->fetch_assoc()) {
+        $row['id'] = (int) $row['id'];
+        $reports[] = $row;
+    }
+} catch (Throwable $e) {
+    error_log('Issue report history failed: ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Could not load your reports. Please contact support.']);
+    exit;
 }
 
 echo json_encode(['success' => true, 'reports' => $reports]);
