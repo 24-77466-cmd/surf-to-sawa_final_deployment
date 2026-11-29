@@ -30,6 +30,7 @@ if (strlen($description) < 5) {
 
 $userId = (int) $_SESSION['user_id'];
 try {
+    ensure_issue_reports_table($conn);
     $pendingCheck = $conn->prepare("SELECT COUNT(*) AS total FROM issue_reports WHERE user_id = ? AND status IN ('pending', 'in_progress')");
     $pendingCheck->bind_param('i', $userId);
     $pendingCheck->execute();

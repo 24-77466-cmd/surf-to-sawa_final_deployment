@@ -18,6 +18,8 @@ $sql = "SELECT r.id, r.reference, r.user_id, u.fullname, u.email, u.phone_e164,
         ORDER BY (r.status = 'pending') DESC, (r.status = 'in_progress') DESC, r.id DESC
         LIMIT 200";
 try {
+    require_once __DIR__ . '/issue_helpers.php';
+    ensure_issue_reports_table($conn);
     $result = $conn->query($sql);
     $reports = [];
     while ($row = $result->fetch_assoc()) {
