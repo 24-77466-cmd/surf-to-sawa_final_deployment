@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report an Issue | Surf to Sawa</title>
+<link rel="stylesheet" href="css/style.css?v=20261127a">
+<link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+
+<script src="js/theme.js"></script>
+<style>
+.issue-wrap { max-width: 920px; margin: 0 auto; padding: 42px 24px 60px; }
+.issue-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); margin-bottom: 22px; }
+.issue-card h2, .issue-card h3 { margin-bottom: 12px; font-family: var(--font-serif); }
+.issue-label { display: block; color: var(--text-muted); font-weight: 600; margin: 14px 0 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.issue-select, .issue-textarea { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+.issue-textarea { min-height: 120px; resize: vertical; margin-bottom: 16px; }
+.issue-note { color: var(--text-muted); font-size: .88rem; margin-top: 10px; }
+#issue-msg { display:none; padding: 12px 14px; border-radius: 8px; margin: 12px 0; }
+.history-wrap { overflow-x:auto; }
+.status-pill { display:inline-block; padding:3px 10px; border-radius:var(--radius-pill); font-size:.78rem; font-weight:700; text-transform:capitalize; }
+.status-pending { background:var(--load-elevated-tint); color:var(--load-elevated); }
+.status-in_progress { background:rgba(59, 130, 246, 0.15); color:#3b82f6; }
+.status-resolved { background:var(--load-normal-tint); color:var(--load-normal); }
+.status-closed { background:var(--bg-alt); color:var(--text-muted); }
+@media (max-width:600px) { .navbar { padding:14px 18px; } .issue-wrap { padding:26px 16px; } .issue-card { padding:18px; } }
+</style>
+</head>
+<body>
+<header class="navbar">
+    <a href="index.html" class="logo">Surf <span>to Sawa</span></a>
+    <nav style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span id="welcome" style="color:var(--text-muted)"></span>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()"></button>
+        <a href="dashboard.html" class="btn-outline">&larr; Dashboard</a>
+        <a href="php/logout.php" class="btn-outline">Logout</a>
+    </nav>
+</header>
+
+<main class="issue-wrap">
+    <h1>Report Technical Issue</h1>
+    <p style="color:var(--text-muted);margin-top:4px">Submit a report to our support team for technical assistance.</p>
+
+    <section class="issue-card">
+        <h2>Report an Issue</h2>
+        <form id="issue-form">
+            <label class="issue-label" for="issue-type">Issue Type</label>
+            <select class="issue-select" id="issue-type" required>
+                <option value="" disabled selected>-- Select Type of Issue --</option>
+                <option value="loss of signal">Loss of Signal</option>
+                <option value="slow speed">Slow Speed</option>
+                <option value="fiber damage">Fiber Damage</option>
+                <option value="intermittent drop">Intermittent Drop</option>
+                <option value="others">Others</option>
+            </select>
+
+            <label class="issue-label" for="issue-description">Description</label>
+            <textarea class="issue-textarea" id="issue-description" placeholder="Please describe the issue in detail (e.g., when it started, affected devices, indicator lights)..." required></textarea>
+
+            <div id="issue-msg" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn-primary full" id="issue-submit">Submit Issue Report</button>
+            <p class="issue-note">Our technical support team will evaluate your report and update its status.</p>
+        </form>
+    </section>
+
+    <section class="issue-card">
+        <h2>Your Reported Issues</h2>
+        <div class="history-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Reported On</th>
+                    </tr>
+                </thead>
+                <tbody id="issue-history">
+                    <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">Loading…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="js/script.js?v=20261123c"></script>
+<script src="js/report_issue.js"></script>
+<script>
+    checkSession();
+    loadIssueHistory();
+</script>
+<script src="js/logout.js"></script>
+</body>
+</html>

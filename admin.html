@@ -27,6 +27,7 @@
             <button class="nav-item" data-tab="plans">Plans</button>
             <button class="nav-item" data-tab="purchases">Purchases</button>
             <button class="nav-item" data-tab="topups">Demo Top-ups</button>
+            <button class="nav-item" data-tab="issues">Issue Reports</button>
             <button class="nav-item" data-tab="logs">Activity Logs</button>
             <button class="nav-item" data-tab="locations">Locations</button>
         </nav>
@@ -195,6 +196,30 @@
             </div>
         </section>
 
+        <!-- ISSUE REPORTS -->
+        <section class="tab" id="tab-issues" hidden>
+            <div class="head-row">
+                <h1>Issue Reports</h1>
+                <button class="btn-outline" onclick="loadIssueReports()">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Reported</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="issues-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
         <!-- LOGS -->
         <section class="tab" id="tab-logs" hidden>
             <div class="head-row">
@@ -334,6 +359,28 @@
                 <div class="modal-actions">
                     <button type="button" class="btn-outline" onclick="closeModal('topup-modal')">Cancel</button>
                     <button type="submit" class="btn-primary">Add Balance</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ISSUE REPORT MODAL -->
+    <div class="modal" id="issue-modal">
+        <div class="modal-card" style="max-width:500px">
+            <form onsubmit="event.preventDefault(); updateIssueStatus();">
+                <h2>Update Issue Status</h2>
+                <input type="hidden" id="i-report-id">
+                <p id="i-report-ref" style="font-weight:bold;margin-bottom:12px"></p>
+                <label for="i-status">Status</label>
+                <select id="i-status" class="issue-select">
+                    <option value="pending">Pending</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                </select>
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline" onclick="closeModal('issue-modal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Status</button>
                 </div>
             </form>
         </div>

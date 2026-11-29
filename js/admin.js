@@ -60,6 +60,7 @@ function switchTab(tabName) {
     if (tabName === 'plans')     loadPlans(1);
     if (tabName === 'purchases')  loadPurchases(1);
     if (tabName === 'topups')     loadTopupRequests();
+    if (tabName === 'issues')     loadIssueReports();
     if (tabName === 'logs')       loadLogs(1);
 }
 
@@ -789,6 +790,65 @@ async function reviewDemoTopup(requestId, decision) {
     }
 }
 
+/* ---------- ISSUE REPORTS ---------- */
+async function loadIssueReports() {
+    const tbody = document.getElementById('issues-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:20px">Loading reports…</td></tr>`;
+    try {
+        const res = await fetch(API + 'admin_issue_reports.php', { cache: 'no-store' });
+        const data = await res.json();
+        if (!data.success) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#ff7a6b;padding:20px">Could not load reports.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = data.reports.map(r => {
+            const status = r.status;
+            return `<tr>
+                <td><strong>${esc(r.reference)}</strong></td>
+                <td><strong>${esc(r.fullname)}</strong><br><small>${esc(r.email)}</small></td>
+                <td>${esc(r.issue_type)}</td>
+                <td>${esc(r.description)}</td>
+                <td><span class="badge ${status === 'resolved' ? 'active' : status === 'closed' ? 'expired' : 'user'}">${status.replace('_', ' ')}</span></td>
+                <td style="white-space:nowrap">${esc(r.created_at)}</td>
+                <td><button class="btn-outline btn-sm" onclick="openIssueModal(${r.id}, '${r.reference}')">Update Status</button></td>
+            </tr>`;
+        }).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">No reports yet.</td></tr>`;
+    } catch (e) {
+        console.error('Issue reports error:', e);
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#ff7a6b;padding:20px">Could not load reports.</td></tr>`;
+    }
+}
+
+function openIssueModal(reportId, reference) {
+    document.getElementById('i-report-id').value = reportId;
+    document.getElementById('i-report-ref').textContent = 'Report: ' + reference;
+    document.getElementById('issue-modal').classList.add('open');
+}
+
+async function updateIssueStatus() {
+    const reportId = Number(document.getElementById('i-report-id').value);
+    const status = document.getElementById('i-status').value;
+    try {
+        const res = await fetch(API + 'admin_review_issue.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ report_id: reportId, status })
+        });
+        const data = await res.json();
+        if (data.success) {
+            toast(data.message);
+            closeModal('issue-modal');
+            loadIssueReports();
+        } else {
+            toast(data.message, false);
+        }
+    } catch (e) {
+        console.error('Issue status update error:', e);
+        toast('Could not update status.', false);
+    }
+}
+
 /* ---------- LOGS ---------- */
 let logsTimer;
 function debounceLogs() { clearTimeout(logsTimer); logsTimer = setTimeout(() => loadLogs(1), 300); }
@@ -842,7 +902,7 @@ window.addEventListener('keydown', e => {
 (async () => {
     if (await guard()) {
         const hash = window.location.hash.replace('#', '');
-        const validTabs = ['overview', 'analytics', 'users', 'plans', 'purchases', 'topups', 'logs', 'locations'];
+        const validTabs = ['overview', 'analytics', 'users', 'plans', 'purchases', 'topups', 'issues', 'logs', 'locations'];
         if (validTabs.includes(hash)) {
             switchTab(hash);
         } else {
