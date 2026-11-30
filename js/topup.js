@@ -33,11 +33,11 @@ async function loadTopupHistory() {
             const status = ['pending', 'approved', 'rejected'].includes(r.status) ? r.status : 'pending';
             const method = r.payment_method === 'gcash' ? 'GCash (demo)' : 'Bank (demo)';
             return `<tr>
-                <td>${esc(r.reference)}</td>
-                <td>₱${Number(r.amount).toFixed(2)}</td>
-                <td>${method}</td>
-                <td><span class="status-pill status-${status}">${esc(status)}</span></td>
-                <td>${esc(r.created_at)}</td>
+                <td data-label="Reference">${esc(r.reference)}</td>
+                <td data-label="Amount">₱${Number(r.amount).toFixed(2)}</td>
+                <td data-label="Method">${method}</td>
+                <td data-label="Status"><span class="status-pill status-${status}">${esc(status)}</span></td>
+                <td data-label="Requested">${esc(r.created_at)}</td>
             </tr>`;
         }).join('') || `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:20px">No top-up requests yet.</td></tr>`;
     } catch (e) {

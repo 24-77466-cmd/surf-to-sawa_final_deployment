@@ -3,11 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Admin Panel | Surf to Sawa</title>
-    <link rel="stylesheet" href="css/style.css?v=20261127a">
-    <link rel="stylesheet" href="css/admin.css?v=20261127a">
-    <link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+    <link rel="stylesheet" href="css/style.css?v=20261130a">
+    <link rel="stylesheet" href="css/admin.css?v=20261130a">
+    <link rel="stylesheet" href="css/glassmorphism.css?v=20261130a">
     <script src="js/theme.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -15,12 +15,11 @@
 <body>
 
     <aside class="sidebar">
-        <div class="brand">S2S <span>Admin</span></div>
-        <div
-            style="font-size:0.85rem;color:rgba(255,255,255,0.6);margin:0 8px 18px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1)">
-            Admin: <strong id="admin-name" style="color:#fff">Loading...</strong>
+        <div class="sidebar-head">
+            <div class="brand">S2S <span>Admin</span></div>
+            <div class="admin-meta">Admin: <strong id="admin-name">Loading...</strong></div>
         </div>
-        <nav>
+        <nav aria-label="Admin sections">
             <button class="nav-item active" data-tab="overview">Overview</button>
             <button class="nav-item" data-tab="analytics">Analytics</button>
             <button class="nav-item" data-tab="users">Users</button>

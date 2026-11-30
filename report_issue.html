@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Report an Issue | Surf to Sawa</title>
-<link rel="stylesheet" href="css/style.css?v=20261127a">
-<link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/glassmorphism.css?v=20261130a">
 
 <script src="js/theme.js"></script>
 <style>
@@ -23,18 +23,21 @@
 .status-in_progress { background:rgba(59, 130, 246, 0.15); color:#3b82f6; }
 .status-resolved { background:var(--load-normal-tint); color:var(--load-normal); }
 .status-closed { background:var(--bg-alt); color:var(--text-muted); }
-@media (max-width:600px) { .navbar { padding:14px 18px; } .issue-wrap { padding:26px 16px; } .issue-card { padding:18px; } }
+@media (max-width:600px) { .issue-wrap { padding:26px 16px; } .issue-card { padding:18px; } }
 </style>
 </head>
 <body>
 <header class="navbar">
     <a href="index.html" class="logo">Surf <span>to Sawa</span></a>
-    <nav style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <nav id="app-menu" data-mobile-nav aria-label="Account">
         <span id="welcome" style="color:var(--text-muted)"></span>
-        <button type="button" class="theme-toggle" onclick="toggleTheme()"></button>
         <a href="dashboard.html" class="btn-outline">&larr; Dashboard</a>
         <a href="php/logout.php" class="btn-outline">Logout</a>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
     </nav>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-controls="app-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
 
 <main class="issue-wrap">
@@ -84,8 +87,8 @@
     </section>
 </main>
 
-<script src="js/script.js?v=20261123c"></script>
-<script src="js/report_issue.js?v=20261129c"></script>
+<script src="js/script.js?v=20261130a"></script>
+<script src="js/report_issue.js?v=20261130a"></script>
 <script>
     checkSession();
     loadIssueHistory();

@@ -71,11 +71,11 @@ async function loadIssueHistory() {
 
         issueHistory.innerHTML = json.reports.map(r => `
             <tr>
-                <td><strong>${r.reference}</strong></td>
-                <td>${r.issue_type}</td>
-                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.description}</td>
-                <td><span class="status-pill status-${r.status}">${r.status.replace('_', ' ')}</span></td>
-                <td>${r.created_at}</td>
+                <td data-label="Reference"><strong>${r.reference}</strong></td>
+                <td data-label="Type">${r.issue_type}</td>
+                <td class="history-desc" data-label="Description">${r.description}</td>
+                <td data-label="Status"><span class="status-pill status-${r.status}">${r.status.replace('_', ' ')}</span></td>
+                <td data-label="Reported On">${r.created_at}</td>
             </tr>
         `).join('') || issueRow('No issues reported yet.');
     } catch (e) {

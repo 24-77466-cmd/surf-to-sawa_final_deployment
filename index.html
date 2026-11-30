@@ -2,49 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surf to Sawa | Powered by Converge</title>
-<link rel="stylesheet" href="css/style.css?v=20261127b">
-<link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Surf to Sawa - Prepaid fiber internet powered by Converge ICT. No lock-in, nationwide coverage, instant activation.">
+<meta name="theme-color" content="#0a1628">
+<title>Surf to Sawa | Prepaid Fiber Internet Powered by Converge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/glassmorphism.css?v=20261130a">
 <script src="js/theme.js"></script>
 </head>
 <body>
 
-<header class="navbar navbar-editorial">
-    <a href="index.html" class="logo"><span class="logo-mark" aria-hidden="true"></span> Surf <span>to Sawa</span></a>
-    <div class="nav-links-center">
+<header class="navbar navbar-editorial" role="banner">
+    <a href="index.html" class="logo" aria-label="Surf to Sawa - Home"><span class="logo-mark" aria-hidden="true"></span> Surf <span>to Sawa</span></a>
+    <div class="nav-links-center" role="navigation" aria-label="Main navigation">
         <a href="#plans">Plans</a>
         <a href="#about">About</a>
         <a href="#coverage">Coverage</a>
         <button type="button" class="nav-contact-link" onclick="openContact()" aria-haspopup="dialog">Contact Us</button>
     </div>
-    <nav id="top-nav">
-        <a href="login.html" id="nav-login" class="btn-primary">Log in</a>
-        <a href="register.html" id="nav-register" class="btn-outline">Sign up</a>
-        <a href="dashboard.html" id="nav-dashboard" class="btn-primary" style="display:none">My Dashboard</a>
-        <button type="button" class="theme-toggle" onclick="toggleTheme()"></button>
-    </nav>
+    <div class="nav-end">
+        <nav id="top-nav" aria-label="Account actions">
+            <a href="login.html" id="nav-login" class="btn-primary">Log in</a>
+            <a href="register.html" id="nav-register" class="btn-outline">Sign up</a>
+            <a href="dashboard.html" id="nav-dashboard" class="btn-primary" style="display:none" aria-current="page">My Dashboard</a>
+        </nav>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode"></button>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile menu">
+        <a href="#plans">Plans</a>
+        <a href="#about">About</a>
+        <a href="#coverage">Coverage</a>
+        <button type="button" onclick="openContact()">Contact Us</button>
+        <a href="login.html" id="m-nav-login" class="btn-primary">Log in</a>
+        <a href="register.html" id="m-nav-register" class="btn-outline">Sign up</a>
+        <a href="dashboard.html" id="m-nav-dashboard" class="btn-primary" style="display:none">My Dashboard</a>
+    </div>
 </header>
 
-<section class="hero-editorial">
+<section class="hero-editorial" aria-labelledby="hero-title">
     <div class="hero-editorial-inner">
         <a href="#plans" class="hero-announce-pill">
             <span>New: Nationwide PH Coverage</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </a>
 
-        <h1>Stream, work, &amp; surf with<br>one reliable fiber</h1>
+        <h1 id="hero-title">Stream, work, & surf with<br class="hero-br">one reliable fiber</h1>
 
-        <p class="hero-subtitle">Join subscribers across the Philippines managing their connection with instant prepaid fiber, smart plan tiers, and zero lock-in fees.</p>
+        <p class="hero-subtitle">Join thousands across the Philippines enjoying instant prepaid fiber, smart plan tiers, and zero lock-in fees.</p>
 
         <form class="hero-email-form" onsubmit="event.preventDefault(); goGetStarted();">
-            <input type="email" id="hero-email" class="hero-email-input" placeholder="Enter your email" autocomplete="email" aria-label="Email address">
-            <button type="submit" class="btn-primary hero-start-btn">Get Started</button>
+            <label for="hero-email" class="sr-only">Email address</label>
+            <input type="email" id="hero-email" class="hero-email-input" placeholder="Enter your email to get started" autocomplete="email" aria-describedby="hero-email-hint" required>
+            <span id="hero-email-hint" class="sr-only">We'll send you a signup link</span>
+            <button type="submit" class="btn-primary hero-start-btn">Get Started →</button>
         </form>
 
         <div class="hero-trust-note">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span>Converge carrier-grade fiber. No hidden fees.</span>
+            <span>Converge carrier-grade fiber. No hidden fees. Cancel anytime.</span>
+        </div>
+
+        <div class="hero-social-proof" aria-label="Trust indicators">
+            <div class="trust-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>99.9% Uptime</span>
+            </div>
+            <div class="trust-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>No Lock-in</span>
+            </div>
+            <div class="trust-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Instant Setup</span>
+            </div>
         </div>
     </div>
 </section>
@@ -140,7 +175,7 @@
                 <span class="contact-meta"><strong>Facebook</strong><small>Andrei Aclan</small></span>
             </a>
 
-            <a class="contact-item" href="https://www.instagram.com/eckachuu_?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" title="Instagram — Jessica Julongbayan">
+            <a class="contact-item" href="https://www.instagram.com/eckachuu_?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" title="Instagram — Jessica Julongbayan">
                 <span class="contact-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                         <defs>
@@ -175,14 +210,23 @@
     </div>
 </div>
 
-<script src="js/script.js?v=20261127a"></script>
+<script src="js/script.js?v=20261130a"></script>
 <script>
     try {
         const u = JSON.parse(localStorage.getItem('user') || 'null');
         if (u && u.id) {
-            document.getElementById('nav-login').style.display = 'none';
-            document.getElementById('nav-register').style.display = 'none';
-            document.getElementById('nav-dashboard').style.display = 'inline-block';
+            ['nav-login', 'm-nav-login'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            ['nav-register', 'm-nav-register'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            ['nav-dashboard', 'm-nav-dashboard'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'inline-block';
+            });
         }
     } catch(e){}
     loadPlans("plan-list", true);
@@ -205,7 +249,7 @@
         document.getElementById('contact-close').focus();
     }
     function closeContact() {
-        const modal = document.getElementById('contact-modal');
+        const modal = document.getElementId('contact-modal');
         if (!modal || modal.hidden) return;
         modal.hidden = true;
         document.body.style.overflow = '';

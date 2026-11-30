@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Dashboard | Surf to Sawa</title>
-<link rel="stylesheet" href="css/style.css?v=20261127a">
-<link rel="stylesheet" href="css/glassmorphism.css?v=20261127a">
+<link rel="stylesheet" href="css/style.css?v=20261130a">
+<link rel="stylesheet" href="css/glassmorphism.css?v=20261130a">
 <script src="js/theme.js"></script>
 <style>
     #phone-change-flow input {
@@ -33,15 +33,18 @@
 
 <header class="navbar">
     <a href="index.html" class="logo">Surf <span>to Sawa</span></a>
-    <nav style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <nav id="app-menu" data-mobile-nav aria-label="Account">
         <a href="admin.html" id="admin-link" style="display:none">Admin Panel</a>
         <a href="s2s-customer-locations.html" id="locations-link" style="display:none">Customer Locations</a>
         <a href="topup.html" id="topup-link" style="display:none" class="btn-outline">Top Up</a>
         <a href="report_issue.html" id="report-link" class="btn-outline">Report Issue</a>
         <span id="welcome" style="color:var(--text-muted);font-size:0.9rem"></span>
-        <button type="button" class="theme-toggle" onclick="toggleTheme()"></button>
+        <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
         <a href="php/logout.php" class="btn-outline">Logout</a>
     </nav>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-controls="app-menu" aria-expanded="false" aria-label="Open menu">
+        <span></span><span></span><span></span>
+    </button>
 </header>
 
 <section class="dashboard">
@@ -96,7 +99,7 @@
 </section>
 
 <script src="js/qrcode.min.js"></script>
-<script src="js/script.js?v=20261123c"></script>
+<script src="js/script.js?v=20261130a"></script>
 <script>
     checkSession();
     loadPlans("plan-list", false);

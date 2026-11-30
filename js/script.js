@@ -325,25 +325,22 @@ async function loadPlans(containerId, isPublic = false) {
             // Admin-uploaded picture wins; otherwise fall back to a stock image.
             const img = p.image ? p.image : planImages[idx % planImages.length];
             return `
-            <div class="plan-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:0;overflow:hidden">
-                <div style="height:140px;background:linear-gradient(180deg,rgba(10,22,40,0.15) 0%,rgba(10,22,40,0.7) 100%),url('${img}') center/cover no-repeat;padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start">
-                    <span class="badge" style="background:#ffffff;color:#0a1628;font-size:0.75rem;font-weight:600;letter-spacing:0.3px">${badge}</span>
-                    <span style="color:#ffffff;font-size:0.8rem;font-weight:500;background:rgba(10,22,40,0.65);padding:4px 10px;border-radius:var(--radius-pill)">${esc(p.duration_hours)} Hours</span>
+            <article class="plan-card">
+                <div class="plan-media">
+                    <img src="${img}" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+                    <span class="badge plan-badge">${badge}</span>
+                    <span class="plan-hours">${esc(p.duration_hours)} Hours</span>
                 </div>
-                <div style="padding:24px 22px 22px;display:flex;flex-direction:column;flex:1;justify-content:space-between">
-                    <div>
-                        <h4 style="margin-bottom:8px">${esc(p.name)}</h4>
-                        <p style="margin-bottom:14px">${esc(p.description || 'Reliable fiber internet access powered by Converge ICT.')}</p>
-                    </div>
-                    <div>
-                        <div class="price" style="margin:10px 0 16px">₱${parseFloat(p.price).toFixed(2)}</div>
-                        ${isPublic
-                            ? `<button class="btn-primary" style="width:100%" onclick="handlePublicBuy()">Select Plan</button>`
-                            : `<button class="btn-primary" style="width:100%" onclick="buyPlan(${p.id})">Get Plan</button>`
-                        }
-                    </div>
+                <div class="plan-body">
+                    <h4>${esc(p.name)}</h4>
+                    <p>${esc(p.description || 'Reliable fiber internet access powered by Converge ICT.')}</p>
+                    <div class="price">₱${parseFloat(p.price).toFixed(2)}</div>
+                    ${isPublic
+                        ? `<button class="btn-primary" onclick="handlePublicBuy()">Select Plan</button>`
+                        : `<button class="btn-primary" onclick="buyPlan(${p.id})">Get Plan</button>`
+                    }
                 </div>
-            </div>`;
+            </article>`;
         }).join("");
     } catch (err) {
         box.innerHTML = `<p style="color:#ff7a6b;text-align:center;grid-column:1/-1;">Unable to load plans. Please verify database connection.</p>`;
@@ -529,3 +526,50 @@ async function loadPublicStats() {
         // Keep the server-rendered fallback values if the request fails.
     }
 }
+
+/* Mobile navigation (hamburger panel) - shared by every page that loads this script. */
+(function initMobileNav() {
+    function setup() {
+        const toggle = document.querySelector('[data-menu-toggle]');
+        if (!toggle) return;
+        const navbar = toggle.closest('.navbar');
+        const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (!navbar || !panel) return;
+
+        function setOpen(open, focusToggle) {
+            navbar.classList.toggle('nav-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            if (!open && focusToggle) toggle.focus({ preventScroll: true });
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(!navbar.classList.contains('nav-open'));
+        });
+
+        panel.addEventListener('click', function (event) {
+            if (event.target.closest('a')) setOpen(false);
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!navbar.contains(event.target)) setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && navbar.classList.contains('nav-open')) {
+                setOpen(false, true);
+            }
+        });
+
+        const desktop = window.matchMedia('(min-width: 901px)');
+        const onChange = function (event) { if (event.matches) setOpen(false); };
+        if (desktop.addEventListener) desktop.addEventListener('change', onChange);
+        else if (desktop.addListener) desktop.addListener(onChange);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setup);
+    } else {
+        setup();
+    }
+})();

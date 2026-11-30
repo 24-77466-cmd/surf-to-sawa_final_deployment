@@ -14,7 +14,7 @@ if ($isLocal) {
     // InfinityFree hosting settings
     $host = "sql306.infinityfree.com";
     $user = "if0_43554886";
-    $pass = "YOUR_VPANEL_PASSWORD"; // Replace with your actual hosting/vPanel password
+    $pass = "PJ9UYbMFt3lN";
     $db   = "if0_43554886_surftosawa";
 }
 
